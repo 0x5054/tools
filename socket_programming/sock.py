@@ -10,4 +10,6 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
     s.listen()
     conn, addr = s.accept()
 
-
+with conn:
+    print("connected:", addr)
+    conn.sendall(b'Hello, socket!')
