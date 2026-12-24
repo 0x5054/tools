@@ -14,6 +14,8 @@ for row in soup.select("table.manmx tr")[1:]:
     if ip_cell:
         ip_addresses.append(ip_cell.text.strip())
 
-for ip in ip_addresses:
-    print(ip)
+with open("iplist.txt", "w") as file:
+    for ip in ip_addresses:
+        print(ip)
+        file.write(ip + "\n")
 
